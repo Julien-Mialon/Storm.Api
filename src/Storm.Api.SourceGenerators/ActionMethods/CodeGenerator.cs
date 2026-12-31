@@ -100,7 +100,7 @@ internal class CodeGenerator
 				builder.AddLine($"[{OPEN_API_ERROR_CODES_ATTRIBUTE}({string.Join(", ", method.ErrorCodes.OrderBy(x => x.ErrorCode).Select(ec => $"\"{ec.ErrorCode}\""))})]");
 			}
 
-			builder.Add($"{SyntaxFacts.GetText(_context.ClassAccessibility)} partial async {method.ReturnType} {method.Name}(");
+			builder.Add($"{SyntaxFacts.GetText(method.Accessibility)} partial async {method.ReturnType} {method.Name}(");
 			builder.Add(string.Join(", ", method.Arguments.Select(p => $"{p.Type} {p.Name}")));
 			builder.AddLine(")");
 			builder.AddLine("{").Indent();

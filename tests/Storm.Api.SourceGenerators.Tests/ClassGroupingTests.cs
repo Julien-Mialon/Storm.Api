@@ -99,6 +99,26 @@ public class ClassGroupingTests
 	}
 
 	[Fact]
+	public void Methods_keep_their_declared_accessibility_regardless_of_the_class_accessibility()
+	{
+		const string SOURCE = ACTIONS + """
+
+		public partial class C : BaseController
+		{
+			public C(IServiceProvider services) : base(services) { }
+			[WithAction<Q1>] public partial Task<ActionResult<Response<string>>> Public();
+			[WithAction<Q1>] internal partial Task<ActionResult<Response<string>>> Internal();
+			[WithAction<Q1>] protected partial Task<ActionResult<Response<string>>> Protected();
+			[WithAction<Q1>] protected internal partial Task<ActionResult<Response<string>>> ProtectedInternal();
+			[WithAction<Q1>] private protected partial Task<ActionResult<Response<string>>> PrivateProtected();
+			[WithAction<Q1>] private partial Task<ActionResult<Response<string>>> Private();
+		}
+
+		""";
+		Snapshot.MatchController(GeneratorTestHelper.Run(Sources.InNamespace(SOURCE)), "C");
+	}
+
+	[Fact]
 	public void Controller_in_global_namespace_emits_no_namespace_declaration()
 	{
 		// No namespace wrapper here.
