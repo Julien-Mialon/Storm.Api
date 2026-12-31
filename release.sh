@@ -1,6 +1,6 @@
 #!/bin/bash
 
-version="10.1.0"
+version="10.1.1"
 
 rm -rf build artifacts
 dotnet build -c Release /property:Version=$version

@@ -3,8 +3,8 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
 		<CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
     <ServiceStackVersion>10.5.0</ServiceStackVersion>
-    <AspNetVersion>10.0.15</AspNetVersion>
-    <SentryVersion>7.1.0</SentryVersion>
+    <AspNetVersion>10.0.16</AspNetVersion>
+    <SentryVersion>7.1.1</SentryVersion>
   </PropertyGroup>
   <ItemGroup>
     <!-- utils -->
@@ -51,5 +51,6 @@
     <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.5" />
 		<!-- CVE -->
 		<PackageVersion Include="System.Security.Cryptography.Pkcs" Version="$(AspNetVersion)" />
+		<PackageVersion Include="Microsoft.Bcl.Cryptography" Version="$(AspNetVersion)" />
   </ItemGroup>
 </Project>
