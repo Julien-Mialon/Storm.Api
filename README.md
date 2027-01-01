@@ -34,6 +34,26 @@ Register the logger in `Startup.ConfigureServices` with `RegisterElasticSearchLo
 
 ## Changelog
 
+### 10.1.2 (January 1st)
+
+#### New Features
+- **Elasticsearch queue limit** — Logs waiting to be sent to Elasticsearch can no longer fill up the memory when the cluster is unavailable. Beyond `MaxQueueSizeInMegabytes` (512 by default), the oldest ones are discarded and their count is reported on stderr.
+
+#### Improvements
+- **Elasticsearch documentation** — The README and the `storm-api` skills now describe the Elasticsearch settings, including `Hosts` for clusters with several nodes.
+- Upgraded dependencies, including ServiceStack 10.6.0 and Serilog.Sinks.File 8.0.0.
+
+#### Fixes
+- Fixed `RegisterElasticSearchLogger`, which never stored any log because Elasticsearch refused every request.
+- Fixed log entries rejected by Elasticsearch in a bulk request being lost silently. They are now reported on stderr.
+- Fixed the memory used by failure reports growing exponentially while Elasticsearch is unavailable. They are now written to stderr instead of being sent to Elasticsearch.
+
+#### Upgrade notes
+- Set a lower `MaxQueueSizeInMegabytes` for applications with about 1 GB of memory or less.
+- Applications using `RegisterElasticSearchLogger` will start storing logs, so expect their index to grow.
+- Rejected and discarded logs are written to stderr with their content, except those discarded by the queue limit, which are only counted.
+- Custom implementations of `IElasticSearchConfigurationBuilder` must add `WithMaxQueueSizeInMegabytes`.
+
 ### 10.0.16 / 10.0.17 (August 10th)
 
 #### Fixes
