@@ -62,19 +62,19 @@ internal class ElasticSearchConfigurationBuilder : IElasticSearchConfigurationBu
 
 	public IElasticSearchConfigurationBuilder WithQueueSink()
 	{
-		Configuration.UseSender((client, logService) => new ElasticSearchQueueSink(logService, client));
+		Configuration.UseSender((client, _) => new ElasticSearchQueueSink(client));
 		return this;
 	}
 
 	public IElasticSearchConfigurationBuilder WithBufferSink()
 	{
-		Configuration.UseSender((client, logService) => new ElasticSearchBufferSink(logService, client));
+		Configuration.UseSender((client, _) => new ElasticSearchBufferSink(client));
 		return this;
 	}
 
 	public IElasticSearchConfigurationBuilder WithThrottleBufferSink()
 	{
-		Configuration.UseSender((client, logService) => new ElasticSearchThrottleBufferSink(logService, client));
+		Configuration.UseSender((client, _) => new ElasticSearchThrottleBufferSink(client));
 		return this;
 	}
 }
