@@ -12,7 +12,8 @@ Register the logger in `Startup.ConfigureServices` with `RegisterElasticSearchLo
     "User": "<username>",
     "Password": "<password>",
     "Index": "logs-{year}-{month}",
-    "LogLevel": "Information"
+    "LogLevel": "Information",
+    "MaxQueueSizeInMegabytes": 512
   }
 }
 ```
@@ -24,10 +25,12 @@ Register the logger in `Startup.ConfigureServices` with `RegisterElasticSearchLo
 | `User`, `Password` | Optional basic authentication, used for every node. Ignored unless both are set. |
 | `Index` | Required. Supports the `{year}`, `{month}` and `{day}` placeholders (UTC). |
 | `LogLevel` | Minimum level to send. Defaults to `Information`. |
+| `MaxQueueSizeInMegabytes` | Memory allowed for logs waiting to be sent. Beyond it, the oldest ones are discarded. Defaults to `512`. |
 
 - Set `Host` or `Hosts`. If both are set, all the listed nodes are used.
 - Each URL must include `http://` or `https://`.
 - The node list is fixed at startup: nodes are not discovered from the cluster. List data or coordinating nodes rather than dedicated master nodes.
+- When Elasticsearch is unavailable, each send is attempted 4 times, then its logs are discarded. Discarded and rejected logs are reported on stderr, never sent to Elasticsearch.
 
 ## Changelog
 

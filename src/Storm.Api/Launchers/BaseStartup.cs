@@ -179,11 +179,11 @@ public abstract class BaseStartup
 
 	protected void RegisterElasticSearchHostedLogger(IServiceCollection services, string configurationSectionName = "ElasticSearch")
 	{
-		ElasticSearchHostedServiceLogSink logSink = new();
 		ElasticSearchConfiguration logConfiguration = Configuration.GetSection(configurationSectionName)
 			.LoadElasticSearchConfiguration()
-			.WithSink((_, _) => logSink)
 			.Build();
+		ElasticSearchHostedServiceLogSink logSink = new(logConfiguration.CreateQueueChannel());
+		logConfiguration.UseSender((_, _) => logSink);
 
 		SetLogService(services, logConfiguration.CreateService());
 		services.AddSingleton(logConfiguration.CreateElasticSender())

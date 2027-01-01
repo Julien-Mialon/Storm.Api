@@ -6,10 +6,15 @@ public class ThrottledBufferedItemQueue<TWorkItem> : IBufferedItemQueue<TWorkIte
 {
 	private readonly int _bufferSize;
 	private readonly TimeSpan _throttlingTime;
-	private readonly Channel<TWorkItem> _queue = Channel.CreateUnbounded<TWorkItem>();
+	private readonly Channel<TWorkItem> _queue;
 
-	public ThrottledBufferedItemQueue(int bufferSize, TimeSpan throttlingTime)
+	public ThrottledBufferedItemQueue(int bufferSize, TimeSpan throttlingTime) : this(bufferSize, throttlingTime, Channel.CreateUnbounded<TWorkItem>())
 	{
+	}
+
+	internal ThrottledBufferedItemQueue(int bufferSize, TimeSpan throttlingTime, Channel<TWorkItem> channel)
+	{
+		_queue = channel;
 		_bufferSize = bufferSize;
 		_throttlingTime = throttlingTime;
 	}

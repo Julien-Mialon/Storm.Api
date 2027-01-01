@@ -5,10 +5,15 @@ namespace Storm.Api.Queues;
 public class BufferedItemQueue<TWorkItem> : IBufferedItemQueue<TWorkItem>
 {
 	private readonly int _bufferSize;
-	private readonly Channel<TWorkItem> _queue = Channel.CreateUnbounded<TWorkItem>();
+	private readonly Channel<TWorkItem> _queue;
 
-	public BufferedItemQueue(int bufferSize)
+	public BufferedItemQueue(int bufferSize) : this(bufferSize, Channel.CreateUnbounded<TWorkItem>())
 	{
+	}
+
+	internal BufferedItemQueue(int bufferSize, Channel<TWorkItem> channel)
+	{
+		_queue = channel;
 		_bufferSize = bufferSize;
 	}
 

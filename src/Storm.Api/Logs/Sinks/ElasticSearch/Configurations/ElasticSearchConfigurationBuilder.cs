@@ -48,6 +48,13 @@ internal class ElasticSearchConfigurationBuilder : IElasticSearchConfigurationBu
 		return this;
 	}
 
+	public IElasticSearchConfigurationBuilder WithMaxQueueSizeInMegabytes(int maxQueueSize)
+	{
+		ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maxQueueSize);
+		Configuration.MaxQueueSizeInMegabytes = maxQueueSize;
+		return this;
+	}
+
 	public IElasticSearchConfigurationBuilder WithIndex(string index)
 	{
 		Configuration.UseIndex(index);
@@ -62,19 +69,22 @@ internal class ElasticSearchConfigurationBuilder : IElasticSearchConfigurationBu
 
 	public IElasticSearchConfigurationBuilder WithQueueSink()
 	{
-		Configuration.UseSender((client, _) => new ElasticSearchQueueSink(client));
+		ElasticSearchConfiguration configuration = Configuration;
+		configuration.UseSender((client, _) => new ElasticSearchQueueSink(client, configuration.CreateQueueChannel()));
 		return this;
 	}
 
 	public IElasticSearchConfigurationBuilder WithBufferSink()
 	{
-		Configuration.UseSender((client, _) => new ElasticSearchBufferSink(client));
+		ElasticSearchConfiguration configuration = Configuration;
+		configuration.UseSender((client, _) => new ElasticSearchBufferSink(client, configuration.CreateQueueChannel()));
 		return this;
 	}
 
 	public IElasticSearchConfigurationBuilder WithThrottleBufferSink()
 	{
-		Configuration.UseSender((client, _) => new ElasticSearchThrottleBufferSink(client));
+		ElasticSearchConfiguration configuration = Configuration;
+		configuration.UseSender((client, _) => new ElasticSearchThrottleBufferSink(client, configuration.CreateQueueChannel()));
 		return this;
 	}
 }
