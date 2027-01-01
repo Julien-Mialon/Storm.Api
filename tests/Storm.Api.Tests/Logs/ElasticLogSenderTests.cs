@@ -36,6 +36,34 @@ public sealed class ElasticLogSenderTests : IDisposable
 		Assert.Equal("/logs/_doc", await requestedPath);
 	}
 
+	[Fact]
+	public async Task Rejected_bulk_entries_are_reported_without_failing_the_batch()
+	{
+		Task<string?> requestedPath = RespondOnce(200, """
+			{"errors":true,"items":[
+				{"index":{"status":201}},
+				{"index":{"status":400,"error":{"type":"document_parsing_exception","reason":"wrong type"}}}
+			]}
+			""");
+
+		TextWriter originalError = Console.Error;
+		StringWriter report = new();
+		Console.SetError(report);
+		try
+		{
+			Assert.True(await _sender.Send(["""{"value":1}""", """{"value":"text"}"""]));
+		}
+		finally
+		{
+			Console.SetError(originalError);
+		}
+
+		Assert.Equal("/logs/_bulk", await requestedPath);
+		string line = Assert.Single(report.ToString().Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries));
+		Assert.Contains("document_parsing_exception", line);
+		Assert.EndsWith("""{"value":"text"}""", line);
+	}
+
 	private async Task<string?> RespondOnce(int statusCode, string body)
 	{
 		HttpListenerContext context = await _server.GetContextAsync();
