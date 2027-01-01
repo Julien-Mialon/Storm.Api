@@ -1,0 +1,34 @@
+Id: 11111111-2222-3333-4444-555555555555
+Text: 'text'
+NullableText: null
+RequiredText: 'required'
+ShortText: 'short'
+LongText: 'long'
+IndexedText: 'indexed'
+UniqueText: 'unique'
+AliasedText: 'aliased'
+Bool: True
+Byte: 200
+Short: -1234
+Int: 123456
+NullableInt: null
+DefaultInt: 6
+DefaultText: 'explicit'
+Long: 1234567890123
+Float: 1.5
+Double: 2.25
+Decimal: 1234.5678
+ShortDecimal: 99.95
+DateTime: 2026-02-03T04:05:06.7891234 Unspecified instead of 2026-02-03T04:05:06.7891234 Utc
+NullableDateTime: null
+DateTimeOffset: 2026-02-03T04:05:06.7890000+02:00
+DateOnly: 2026-02-03
+TimeOnly: 04:05:06.7890000
+TimeSpan: 1.02:03:04.5670000
+Guid: 01234567-89ab-cdef-0123-456789abcdef
+NullableGuid: null
+Bytes: 0x0102FEFF
+Color: Green
+NullableColor: null
+NumericColor: Blue
+Permissions: Read, Delete

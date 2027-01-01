@@ -1,0 +1,163 @@
+-- Sqlite
+SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name = 'EveryType' COLLATE NOCASE
+CREATE TABLE "EveryType" 
+(
+  "Id" CHAR(36) PRIMARY KEY, 
+  "Text" NVARCHAR(8000) NULL, 
+  "NullableText" NVARCHAR(8000) NULL, 
+  "RequiredText" NVARCHAR(8000) NOT NULL, 
+  "ShortText" NVARCHAR(50) NULL, 
+  "LongText" NVARCHAR(1000000) NULL, 
+  "IndexedText" NVARCHAR(8000) NULL, 
+  "UniqueText" NVARCHAR(8000) NULL UNIQUE, 
+  "RenamedText" NVARCHAR(8000) NULL, 
+  "Bool" INTEGER NOT NULL, 
+  "Byte" INTEGER NOT NULL, 
+  "Short" INTEGER NOT NULL, 
+  "Int" INTEGER NOT NULL, 
+  "NullableInt" INTEGER NULL, 
+  "DefaultInt" INTEGER NOT NULL DEFAULT (5), 
+  "DefaultText" NVARCHAR(8000) NULL DEFAULT ('none'), 
+  "Long" BIGINT NOT NULL, 
+  "Float" DOUBLE NOT NULL, 
+  "Double" DOUBLE NOT NULL, 
+  "Decimal" DECIMAL(18,12) NOT NULL, 
+  "ShortDecimal" DECIMAL(10,2) NOT NULL, 
+  "DateTime" VARCHAR(8000) NOT NULL, 
+  "NullableDateTime" VARCHAR(8000) NULL, 
+  "DateTimeOffset" VARCHAR(8000) NOT NULL, 
+  "DateOnly" DATETIME NOT NULL, 
+  "TimeOnly" BIGINT NOT NULL, 
+  "TimeSpan" BIGINT NOT NULL, 
+  "Guid" CHAR(36) NOT NULL, 
+  "NullableGuid" CHAR(36) NULL, 
+  "Bytes" BLOB NULL, 
+  "Color" VARCHAR(255) NOT NULL, 
+  "NullableColor" VARCHAR(255) NULL, 
+  "NumericColor" INTEGER NOT NULL, 
+  "Permissions" INTEGER NOT NULL 
+);
+CREATE INDEX idx_everytype_indexedtext ON "EveryType" ("IndexedText");
+
+-- MySql
+SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = 'EveryType' AND TABLE_SCHEMA = 'storm'
+CREATE TABLE `EveryType` 
+(
+  `Id` CHAR(36) PRIMARY KEY, 
+  `Text` NVARCHAR(255) NULL, 
+  `NullableText` NVARCHAR(255) NULL, 
+  `RequiredText` NVARCHAR(255) NOT NULL, 
+  `ShortText` NVARCHAR(50) NULL, 
+  `LongText` LONGTEXT NULL, 
+  `IndexedText` NVARCHAR(255) NULL, 
+  `UniqueText` NVARCHAR(255) NULL UNIQUE, 
+  `RenamedText` NVARCHAR(255) NULL, 
+  `Bool` tinyint(1) NOT NULL, 
+  `Byte` INT(11) NOT NULL, 
+  `Short` INT(11) NOT NULL, 
+  `Int` INT(11) NOT NULL, 
+  `NullableInt` INT(11) NULL, 
+  `DefaultInt` INT(11) NOT NULL DEFAULT 5, 
+  `DefaultText` NVARCHAR(255) NULL DEFAULT 'none', 
+  `Long` BIGINT NOT NULL, 
+  `Float` DOUBLE NOT NULL, 
+  `Double` DOUBLE NOT NULL, 
+  `Decimal` DECIMAL(38,6) NOT NULL, 
+  `ShortDecimal` DECIMAL(10,2) NOT NULL, 
+  `DateTime` DATETIME NOT NULL, 
+  `NullableDateTime` DATETIME NULL, 
+  `DateTimeOffset` VARCHAR(255) NOT NULL, 
+  `DateOnly` DATETIME NOT NULL, 
+  `TimeOnly` BIGINT NOT NULL, 
+  `TimeSpan` BIGINT NOT NULL, 
+  `Guid` CHAR(36) NOT NULL, 
+  `NullableGuid` CHAR(36) NULL, 
+  `Bytes` BLOB NULL, 
+  `Color` VARCHAR(255) NOT NULL, 
+  `NullableColor` VARCHAR(255) NULL, 
+  `NumericColor` INT(11) NOT NULL, 
+  `Permissions` INT(11) NOT NULL 
+);
+CREATE INDEX idx_everytype_indexedtext ON `EveryType` (`IndexedText`);
+
+-- PostgreSql
+SELECT COUNT(*) FROM pg_class JOIN pg_catalog.pg_namespace n ON n.oid = pg_class.relnamespace WHERE relname = 'every_type' AND relkind = 'r' AND nspname = 'public'
+CREATE TABLE "every_type" 
+(
+  "id" UUID PRIMARY KEY, 
+  "text" TEXT NULL, 
+  "nullable_text" TEXT NULL, 
+  "required_text" TEXT NOT NULL, 
+  "short_text" VARCHAR(50) NULL, 
+  "long_text" TEXT NULL, 
+  "indexed_text" TEXT NULL, 
+  "unique_text" TEXT NULL UNIQUE, 
+  "RenamedText" TEXT NULL, 
+  "bool" BOOLEAN NOT NULL, 
+  "byte" INTEGER NOT NULL, 
+  "short" INTEGER NOT NULL, 
+  "int" INTEGER NOT NULL, 
+  "nullable_int" INTEGER NULL, 
+  "default_int" INTEGER NOT NULL DEFAULT (5), 
+  "default_text" TEXT NULL DEFAULT ('none'), 
+  "long" BIGINT NOT NULL, 
+  "float" DOUBLE PRECISION NOT NULL, 
+  "double" DOUBLE PRECISION NOT NULL, 
+  "decimal" DECIMAL(38,6) NOT NULL, 
+  "short_decimal" DECIMAL(10,2) NOT NULL, 
+  "date_time" timestamp NOT NULL, 
+  "nullable_date_time" timestamp NULL, 
+  "date_time_offset" timestamp with time zone NOT NULL, 
+  "date_only" timestamp NOT NULL, 
+  "time_only" BIGINT NOT NULL, 
+  "time_span" BIGINT NOT NULL, 
+  "guid" UUID NOT NULL, 
+  "nullable_guid" UUID NULL, 
+  "bytes" BYTEA NULL, 
+  "color" VARCHAR(255) NOT NULL, 
+  "nullable_color" VARCHAR(255) NULL, 
+  "numeric_color" INTEGER NOT NULL, 
+  "permissions" INTEGER NOT NULL 
+);
+CREATE INDEX idx_everytype_indexedtext ON "every_type" ("indexed_text");
+
+-- SqlServer
+SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = N'EveryType' AND TABLE_SCHEMA <> 'Security'
+CREATE TABLE "EveryType" 
+(
+  "Id" UniqueIdentifier PRIMARY KEY, 
+  "Text" NVARCHAR(4000) NULL, 
+  "NullableText" NVARCHAR(4000) NULL, 
+  "RequiredText" NVARCHAR(4000) NOT NULL, 
+  "ShortText" NVARCHAR(50) NULL, 
+  "LongText" NVARCHAR(MAX) NULL, 
+  "IndexedText" NVARCHAR(4000) NULL, 
+  "UniqueText" NVARCHAR(4000) NULL UNIQUE, 
+  "RenamedText" NVARCHAR(4000) NULL, 
+  "Bool" BIT NOT NULL, 
+  "Byte" INTEGER NOT NULL, 
+  "Short" INTEGER NOT NULL, 
+  "Int" INTEGER NOT NULL, 
+  "NullableInt" INTEGER NULL, 
+  "DefaultInt" INTEGER NOT NULL DEFAULT (5), 
+  "DefaultText" NVARCHAR(4000) NULL DEFAULT ('none'), 
+  "Long" BIGINT NOT NULL, 
+  "Float" FLOAT NOT NULL, 
+  "Double" FLOAT NOT NULL, 
+  "Decimal" DECIMAL(38,6) NOT NULL, 
+  "ShortDecimal" DECIMAL(10,2) NOT NULL, 
+  "DateTime" DATETIME NOT NULL, 
+  "NullableDateTime" DATETIME NULL, 
+  "DateTimeOffset" DATETIMEOFFSET NOT NULL, 
+  "DateOnly" DATE NOT NULL, 
+  "TimeOnly" TIME(3) NOT NULL, 
+  "TimeSpan" BIGINT NOT NULL, 
+  "Guid" UniqueIdentifier NOT NULL, 
+  "NullableGuid" UniqueIdentifier NULL, 
+  "Bytes" VARBINARY(MAX) NULL, 
+  "Color" VARCHAR(255) NOT NULL, 
+  "NullableColor" VARCHAR(255) NULL, 
+  "NumericColor" INTEGER NOT NULL, 
+  "Permissions" INTEGER NOT NULL 
+);
+CREATE INDEX idx_everytype_indexedtext ON "EveryType" ("IndexedText");
