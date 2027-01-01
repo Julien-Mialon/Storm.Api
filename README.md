@@ -1,6 +1,34 @@
 # Storm.Api
 Framework to build APIs
 
+## Elasticsearch logging
+
+Register the logger in `Startup.ConfigureServices` with `RegisterElasticSearchLogger(services)` or `RegisterElasticSearchHostedLogger(services)`. Both read the `ElasticSearch` configuration section by default:
+
+```json
+{
+  "ElasticSearch": {
+    "Hosts": "https://es1:9200,https://es2:9200,https://es3:9200",
+    "User": "<username>",
+    "Password": "<password>",
+    "Index": "logs-{year}-{month}",
+    "LogLevel": "Information"
+  }
+}
+```
+
+| Key | Description |
+|-----|-------------|
+| `Host` | URL of a single node or load balancer. |
+| `Hosts` | Comma-separated URLs of several nodes of the same cluster. Requests are spread across them and unavailable nodes are skipped. |
+| `User`, `Password` | Optional basic authentication, used for every node. Ignored unless both are set. |
+| `Index` | Required. Supports the `{year}`, `{month}` and `{day}` placeholders (UTC). |
+| `LogLevel` | Minimum level to send. Defaults to `Information`. |
+
+- Set `Host` or `Hosts`. If both are set, all the listed nodes are used.
+- Each URL must include `http://` or `https://`.
+- The node list is fixed at startup: nodes are not discovered from the cluster. List data or coordinating nodes rather than dedicated master nodes.
+
 ## Changelog
 
 ### 10.0.16 / 10.0.17 (August 10th)

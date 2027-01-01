@@ -84,6 +84,8 @@ public class Startup : BaseStartup
 }
 ```
 
+The Elasticsearch loggers read `Host` (single node) or `Hosts` (comma-separated cluster nodes), plus `Index`, from the `ElasticSearch` configuration section. See the `storm-api` skill for all settings.
+
 `BaseStartup` automatically configures: CORS (all origins), OpenAPI/Scalar (dev only), Brotli+Gzip compression, request localization, database module.
 
 ---
