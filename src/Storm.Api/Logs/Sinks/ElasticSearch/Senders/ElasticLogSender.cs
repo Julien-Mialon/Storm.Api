@@ -1,4 +1,5 @@
 using System.Text;
+using System.Text.Json;
 using Elastic.Clients.Elasticsearch;
 using Elastic.Transport;
 using HttpMethod = Elastic.Transport.HttpMethod;
@@ -43,7 +44,7 @@ internal class ElasticLogSender : IElasticSender
 	{
 		UpdateCurrentIndex();
 
-		EndpointPath endpointPath = new(HttpMethod.POST, $"/{_currentIndex}/_create");
+		EndpointPath endpointPath = new(HttpMethod.POST, $"/{_currentIndex}/_doc");
 		StringResponse result = await _client.Transport.RequestAsync<StringResponse>(endpointPath, PostData.String(entry));
 
 		if (result.ApiCallDetails.HttpStatusCode is >= 200 and < 300)
@@ -76,10 +77,33 @@ internal class ElasticLogSender : IElasticSender
 
 		if (result.ApiCallDetails.HttpStatusCode is >= 200 and < 300)
 		{
+			ReportRejectedEntries(entries, result.Body);
 			return true;
 		}
 
 		return false;
+	}
+
+	// _bulk answers 200 even when it rejects some entries.
+	// Written to stderr because ILogService would send the report back to this sender, looping if it is rejected too.
+	private void ReportRejectedEntries(IReadOnlyList<string> entries, string responseBody)
+	{
+		using JsonDocument response = JsonDocument.Parse(responseBody);
+		if (response.RootElement.GetProperty("errors").GetBoolean() is false)
+		{
+			return;
+		}
+
+		int entryIndex = 0;
+		foreach (JsonElement item in response.RootElement.GetProperty("items").EnumerateArray())
+		{
+			if (item.GetProperty("index").TryGetProperty("error", out JsonElement error))
+			{
+				Console.Error.WriteLine($"Elasticsearch rejected a log entry for index {_currentIndex}: {error.GetRawText()} Entry: {entries[entryIndex]}");
+			}
+
+			entryIndex++;
+		}
 	}
 
 	private void UpdateCurrentIndex()
