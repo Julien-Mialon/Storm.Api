@@ -43,7 +43,7 @@ internal class ElasticLogSender : IElasticSender
 	{
 		UpdateCurrentIndex();
 
-		EndpointPath endpointPath = new(HttpMethod.POST, $"/{_currentIndex}/_create");
+		EndpointPath endpointPath = new(HttpMethod.POST, $"/{_currentIndex}/_doc");
 		StringResponse result = await _client.Transport.RequestAsync<StringResponse>(endpointPath, PostData.String(entry));
 
 		if (result.ApiCallDetails.HttpStatusCode is >= 200 and < 300)
