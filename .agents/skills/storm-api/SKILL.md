@@ -63,6 +63,21 @@ RegisterElasticSearchLogger(services, "ElasticSearch");
 RegisterElasticSearchHostedLogger(services, "ElasticSearch");
 ```
 
+Elasticsearch settings (`appsettings.json`):
+```json
+"ElasticSearch": {
+  "Hosts": "https://es1:9200,https://es2:9200", // cluster: comma-separated; or "Host" for a single node / load balancer
+  "User": "<username>",                         // optional, requires Password
+  "Password": "<password>",
+  "Index": "logs-{year}-{month}",               // required; supports {year}, {month}, {day}
+  "LogLevel": "Information"                     // default
+}
+```
+
+- Each URL must include `http://` or `https://`.
+- Set `Host` or `Hosts`, not both: their nodes are combined.
+- `Hosts` spreads requests across nodes and skips unavailable ones. The list is fixed at startup (no cluster discovery).
+
 ---
 
 ## Key Extension Methods
