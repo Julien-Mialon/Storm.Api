@@ -53,4 +53,13 @@
 		<PackageVersion Include="System.Security.Cryptography.Pkcs" Version="$(AspNetVersion)" />
 		<PackageVersion Include="Microsoft.Bcl.Cryptography" Version="$(AspNetVersion)" />
   </ItemGroup>
+  <!-- Test and sample projects only: transitive pinning would otherwise add these drivers to the Storm.Api package. -->
+  <ItemGroup Condition="$(MSBuildProjectName.Contains('.Tests')) OR $(MSBuildProjectName.Contains('.Sample'))">
+    <PackageVersion Include="Microsoft.Data.Sqlite" Version="10.0.9" />
+    <PackageVersion Include="Microsoft.Data.SqlClient" Version="7.1.2" />
+    <PackageVersion Include="MySqlConnector" Version="2.6.1" />
+    <PackageVersion Include="Npgsql" Version="10.0.4" />
+    <!-- CVE: Microsoft.Data.Sqlite still brings 2.1.11 -->
+    <PackageVersion Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.3" />
+  </ItemGroup>
 </Project>

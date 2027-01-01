@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<IsPackable>false</IsPackable>
+		<GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+		<IsTestProject>true</IsTestProject>
+		<GenerateDocumentationFile>false</GenerateDocumentationFile>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.NET.Test.Sdk" />
+		<PackageReference Include="xunit" />
+		<PackageReference Include="xunit.runner.visualstudio">
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+			<PrivateAssets>all</PrivateAssets>
+		</PackageReference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\src\Storm.Api\Storm.Api.csproj" />
+		<ProjectReference Include="..\..\src\Storm.Squall\Storm.Squall.csproj" />
+		<ProjectReference Include="..\..\src\Storm.Squall.SourceGenerators\Storm.Squall.SourceGenerators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- The ServiceStack.OrmLite entities and recorder. Not a reference, because that project must not depend on Storm.Squall. -->
+		<Compile Include="..\Storm.Api.ServiceStackOrmLite.Tests\AssemblyInfo.cs" Link="ServiceStack\AssemblyInfo.cs" />
+		<Compile Include="..\Storm.Api.ServiceStackOrmLite.Tests\Entities\*.cs" LinkBase="ServiceStack\Entities" />
+		<Compile Include="..\Storm.Api.ServiceStackOrmLite.Tests\Infrastructure\*.cs" Exclude="..\Storm.Api.ServiceStackOrmLite.Tests\Infrastructure\QueryExtensions.cs" LinkBase="ServiceStack\Infrastructure" />
+		<Compile Include="..\Storm.Squall.Tests\Infrastructure\EngineAttributes.cs" Link="EngineAttributes.cs" />
+	</ItemGroup>
+</Project>

@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<IsPackable>false</IsPackable>
+		<GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+		<IsTestProject>true</IsTestProject>
+		<GenerateDocumentationFile>false</GenerateDocumentationFile>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.NET.Test.Sdk" />
+		<PackageReference Include="xunit" />
+		<PackageReference Include="xunit.runner.visualstudio">
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+			<PrivateAssets>all</PrivateAssets>
+		</PackageReference>
+		<PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- Golden files hold generated source as text; they must not be compiled into the test project. -->
+		<Compile Remove="Snapshots\**\*.cs" />
+		<None Include="Snapshots\**\*.cs" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- Referenced as a library: the tests run the generator themselves. -->
+		<ProjectReference Include="..\..\src\Storm.Squall.SourceGenerators\Storm.Squall.SourceGenerators.csproj" />
+		<ProjectReference Include="..\..\src\Storm.Squall\Storm.Squall.csproj" />
+	</ItemGroup>
+</Project>

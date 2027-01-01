@@ -1,0 +1,19 @@
+-- Sqlite
+ALTER TABLE "EveryType" ADD COLUMN "OptionalWithDefault" INTEGER NULL DEFAULT (7)
+ALTER TABLE "EveryType" ADD COLUMN "LongText" NVARCHAR(1000000) NOT NULL DEFAULT 'long'
+
+-- MySql
+ALTER TABLE `EveryType` ADD COLUMN `OptionalWithDefault` INT(11) NULL DEFAULT 7
+ALTER TABLE `EveryType` ADD COLUMN `LongText` LONGTEXT NOT NULL DEFAULT ('long')
+ALTER TABLE `EveryType` ALTER COLUMN `LongText` DROP DEFAULT
+
+-- PostgreSql
+ALTER TABLE "every_type" ADD COLUMN "optional_with_default" INTEGER NULL DEFAULT (7)
+ALTER TABLE "every_type" ADD COLUMN "long_text" TEXT NOT NULL DEFAULT 'long'
+ALTER TABLE "every_type" ALTER COLUMN "long_text" DROP DEFAULT
+
+-- SqlServer
+ALTER TABLE [EveryType] ADD [OptionalWithDefault] INTEGER NULL DEFAULT (7) WITH VALUES
+ALTER TABLE [EveryType] ADD [LongText] NVARCHAR(MAX) NOT NULL CONSTRAINT [DF_EveryType_LongText] DEFAULT (N'long')
+ALTER TABLE [EveryType] DROP CONSTRAINT [DF_EveryType_LongText]
+

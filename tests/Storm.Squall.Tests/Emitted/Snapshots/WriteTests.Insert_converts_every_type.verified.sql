@@ -1,0 +1,132 @@
+-- Sqlite
+INSERT INTO "EveryType" ("Id", "Text", "OptionalText", "ShortText", "LongText", "Flag", "Byte", "Short", "Integer", "Long", "Float", "Double", "Decimal", "Price", "Date", "DateWithOffset", "Day", "Time", "Duration", "Data", "Status", "Permissions", "Priority", "UnsignedFlags", "LargeNumber", "OptionalInteger", "OptionalStatus", "renamed_Column", "WithDefault", "OptionalWithDefault") VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23, @p24, @p25, @p26, @p27, @p28, @p29)
+--   @p0 = Byte[] 0x11111111222233334444555555555555
+--   @p1 = String It's "quoted" \ 100%
+--   @p2 = NULL
+--   @p3 = String short
+--   @p4 = String xxxxxxxxxx
+--   @p5 = Int32 1
+--   @p6 = Byte 200
+--   @p7 = Int16 -5
+--   @p8 = Int32 42
+--   @p9 = Int64 9000000000
+--   @p10 = Single 1.5
+--   @p11 = Double 2.25
+--   @p12 = Double 1234.5678
+--   @p13 = Double 19.99
+--   @p14 = String 2027-01-02 03:04:05
+--   @p15 = String 2027-01-02T01:04:05.0000000+00:00
+--   @p16 = String 2027-01-02 00:00:00
+--   @p17 = Int64 486150000000
+--   @p18 = Int64 54000000000
+--   @p19 = Byte[] 0x0102FF
+--   @p20 = String Shipped
+--   @p21 = Int64 3
+--   @p22 = Int64 1
+--   @p23 = Int64 2147483648
+--   @p24 = Int64 -1
+--   @p25 = NULL
+--   @p26 = NULL
+--   @p27 = Int32 7
+--   @p28 = Int32 8
+--   @p29 = NULL
+
+-- MySql
+INSERT INTO `EveryType` (`Id`, `Text`, `OptionalText`, `ShortText`, `LongText`, `Flag`, `Byte`, `Short`, `Integer`, `Long`, `Float`, `Double`, `Decimal`, `Price`, `Date`, `DateWithOffset`, `Day`, `Time`, `Duration`, `Data`, `Status`, `Permissions`, `Priority`, `UnsignedFlags`, `LargeNumber`, `OptionalInteger`, `OptionalStatus`, `renamed_Column`, `WithDefault`, `OptionalWithDefault`) VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23, @p24, @p25, @p26, @p27, @p28, @p29)
+--   @p0 = Guid 11111111-2222-3333-4444-555555555555
+--   @p1 = String It's "quoted" \ 100%
+--   @p2 = NULL
+--   @p3 = String short
+--   @p4 = String xxxxxxxxxx
+--   @p5 = Boolean True
+--   @p6 = Byte 200
+--   @p7 = Int16 -5
+--   @p8 = Int32 42
+--   @p9 = Int64 9000000000
+--   @p10 = Single 1.5
+--   @p11 = Double 2.25
+--   @p12 = Decimal 1234.5678
+--   @p13 = Decimal 19.99
+--   @p14 = DateTime 2027-01-02T03:04:05.0000000
+--   @p15 = String 2027-01-02T01:04:05.0000000+00:00
+--   @p16 = DateTime 2027-01-02T00:00:00.0000000
+--   @p17 = Int64 486150000000
+--   @p18 = Int64 54000000000
+--   @p19 = Byte[] 0x0102FF
+--   @p20 = String Shipped
+--   @p21 = Int64 3
+--   @p22 = Int64 1
+--   @p23 = Int64 2147483648
+--   @p24 = Int64 -1
+--   @p25 = NULL
+--   @p26 = NULL
+--   @p27 = Int32 7
+--   @p28 = Int32 8
+--   @p29 = NULL
+
+-- PostgreSql
+INSERT INTO "every_type" ("id", "text", "optional_text", "short_text", "long_text", "flag", "byte", "short", "integer", "long", "float", "double", "decimal", "price", "date", "date_with_offset", "day", "time", "duration", "data", "status", "permissions", "priority", "unsigned_flags", "large_number", "optional_integer", "optional_status", "renamed_Column", "with_default", "optional_with_default") VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23, @p24, @p25, @p26, @p27, @p28, @p29)
+--   @p0 = Guid 11111111-2222-3333-4444-555555555555
+--   @p1 = String It's "quoted" \ 100%
+--   @p2 = NULL
+--   @p3 = String short
+--   @p4 = String xxxxxxxxxx
+--   @p5 = Boolean True
+--   @p6 = Byte 200
+--   @p7 = Int16 -5
+--   @p8 = Int32 42
+--   @p9 = Int64 9000000000
+--   @p10 = Single 1.5
+--   @p11 = Double 2.25
+--   @p12 = Decimal 1234.5678
+--   @p13 = Decimal 19.99
+--   @p14 = DateTime 2027-01-02T03:04:05.0000000
+--   @p15 = DateTimeOffset 2027-01-02T01:04:05.0000000+00:00
+--   @p16 = DateTime 2027-01-02T00:00:00.0000000
+--   @p17 = Int64 486150000000
+--   @p18 = Int64 54000000000
+--   @p19 = Byte[] 0x0102FF
+--   @p20 = String Shipped
+--   @p21 = Int64 3
+--   @p22 = Int64 1
+--   @p23 = Int64 2147483648
+--   @p24 = Int64 -1
+--   @p25 = NULL
+--   @p26 = NULL
+--   @p27 = Int32 7
+--   @p28 = Int32 8
+--   @p29 = NULL
+
+-- SqlServer
+INSERT INTO [EveryType] ([Id], [Text], [OptionalText], [ShortText], [LongText], [Flag], [Byte], [Short], [Integer], [Long], [Float], [Double], [Decimal], [Price], [Date], [DateWithOffset], [Day], [Time], [Duration], [Data], [Status], [Permissions], [Priority], [UnsignedFlags], [LargeNumber], [OptionalInteger], [OptionalStatus], [renamed_Column], [WithDefault], [OptionalWithDefault]) VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23, @p24, @p25, @p26, @p27, @p28, @p29)
+--   @p0 = Guid 11111111-2222-3333-4444-555555555555
+--   @p1 = String It's "quoted" \ 100%
+--   @p2 = NULL
+--   @p3 = String short
+--   @p4 = String xxxxxxxxxx
+--   @p5 = Boolean True
+--   @p6 = Byte 200
+--   @p7 = Int16 -5
+--   @p8 = Int32 42
+--   @p9 = Int64 9000000000
+--   @p10 = Single 1.5
+--   @p11 = Double 2.25
+--   @p12 = Decimal 1234.5678
+--   @p13 = Decimal 19.99
+--   @p14 = DateTime 2027-01-02T03:04:05.0000000
+--   @p15 = DateTimeOffset 2027-01-02T03:04:05.0000000+02:00
+--   @p16 = DateTime 2027-01-02T00:00:00.0000000
+--   @p17 = TimeSpan 13:30:15
+--   @p18 = Int64 54000000000
+--   @p19 = Byte[] 0x0102FF
+--   @p20 = String Shipped
+--   @p21 = Int64 3
+--   @p22 = Int64 1
+--   @p23 = Int64 2147483648
+--   @p24 = Int64 -1
+--   @p25 = NULL
+--   @p26 = NULL
+--   @p27 = Int32 7
+--   @p28 = Int32 8
+--   @p29 = NULL
+

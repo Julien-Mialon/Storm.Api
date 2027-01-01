@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<Description>Source-generated SQL library for SQLite, MySQL, PostgreSQL and SQL Server</Description>
+		<PackageTags>storm sql orm sqlite mysql postgresql sqlserver</PackageTags>
+		<PackageReleaseNotes>release</PackageReleaseNotes>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<InternalsVisibleTo Include="Storm.Squall.Tests" />
+	</ItemGroup>
+</Project>

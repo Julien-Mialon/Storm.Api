@@ -13,10 +13,15 @@
     <Project Path="src/Storm.Api.SourceGenerators/Storm.Api.SourceGenerators.csproj" />
     <Project Path="src/Storm.Api.Tools/Storm.Api.Tools.csproj" />
     <Project Path="src/Storm.Api/Storm.Api.csproj" />
+    <Project Path="src/Storm.Squall.SourceGenerators/Storm.Squall.SourceGenerators.csproj" />
+    <Project Path="src/Storm.Squall/Storm.Squall.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Storm.Api.ServiceStackOrmLite.Tests/Storm.Api.ServiceStackOrmLite.Tests.csproj" />
     <Project Path="tests/Storm.Api.SourceGenerators.Tests/Storm.Api.SourceGenerators.Tests.csproj" />
     <Project Path="tests/Storm.Api.Tests/Storm.Api.Tests.csproj" />
+    <Project Path="tests/Storm.Squall.Compatibility.Tests/Storm.Squall.Compatibility.Tests.csproj" />
+    <Project Path="tests/Storm.Squall.SourceGenerators.Tests/Storm.Squall.SourceGenerators.Tests.csproj" />
+    <Project Path="tests/Storm.Squall.Tests/Storm.Squall.Tests.csproj" />
   </Folder>
 </Solution>
