@@ -8,13 +8,13 @@ public static class SqlServerColumnExtensions
 {
 	public static bool AddColumnIfNotExistsWithDefaultValue<T>(this IDbConnection db, Expression<Func<T, object>> field, string defaultSubstituteValue)
 	{
-		if (db.ColumnExists(field))
+		ModelDefinition? modelDefinition = ModelDefinition<T>.Definition;
+		FieldDefinition? fieldDefinition = modelDefinition.GetFieldDefinition(field);
+		if (db.ColumnExists<T>(fieldDefinition))
 		{
 			return false;
 		}
 
-		ModelDefinition? modelDefinition = ModelDefinition<T>.Definition;
-		FieldDefinition? fieldDefinition = modelDefinition.GetFieldDefinition(field);
 		if (!string.IsNullOrEmpty(fieldDefinition.DefaultValue))
 		{
 			db.AddColumn<T>(field);

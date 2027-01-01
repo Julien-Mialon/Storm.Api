@@ -11,4 +11,10 @@ public class CustomSqliteDialectProvider : SqliteOrmLiteDialectProvider
 		// not supported by sqlite
 		return SelectIdentitySql;
 	}
+
+	public override string ToDropForeignKeyStatement(TableRef tableRef, string foreignKeyName)
+	{
+		// not supported by sqlite
+		return SelectIdentitySql;
+	}
 }
