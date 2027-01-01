@@ -1,5 +1,4 @@
 using System.Net;
-using System.Net.Sockets;
 using System.Text;
 using Storm.Api.Logs.Sinks.ElasticSearch.Configurations;
 using Storm.Api.Logs.Sinks.ElasticSearch.Senders;
@@ -7,16 +6,15 @@ using Xunit;
 
 namespace Storm.Api.Tests.Logs;
 
+[Collection(ConsoleErrorCollection.NAME)]
 public sealed class ElasticLogSenderTests : IDisposable
 {
-	private readonly HttpListener _server = new();
+	private readonly HttpListener _server;
 	private readonly IElasticSender _sender;
 
 	public ElasticLogSenderTests()
 	{
-		string node = $"http://localhost:{FindFreePort()}/";
-		_server.Prefixes.Add(node);
-		_server.Start();
+		_server = LocalHttpServer.Start(out string node);
 		_sender = ElasticSearchConfiguration.CreateBuilder()
 			.WithNode(node)
 			.WithIndex("logs")
@@ -72,12 +70,5 @@ public sealed class ElasticLogSenderTests : IDisposable
 		context.Response.Headers["X-Elastic-Product"] = "Elasticsearch";
 		context.Response.Close(Encoding.UTF8.GetBytes(body), true);
 		return context.Request.RawUrl;
-	}
-
-	private static int FindFreePort()
-	{
-		using TcpListener listener = new(IPAddress.Loopback, 0);
-		listener.Start();
-		return ((IPEndPoint)listener.LocalEndpoint).Port;
 	}
 }

@@ -70,13 +70,15 @@ Elasticsearch settings (`appsettings.json`):
   "User": "<username>",                         // optional, requires Password
   "Password": "<password>",
   "Index": "logs-{year}-{month}",               // required; supports {year}, {month}, {day}
-  "LogLevel": "Information"                     // default
+  "LogLevel": "Information",                    // default
+  "MaxQueueSizeInMegabytes": 512                // default; oldest waiting logs are discarded beyond it
 }
 ```
 
 - Each URL must include `http://` or `https://`.
 - Set `Host` or `Hosts`, not both: their nodes are combined.
 - `Hosts` spreads requests across nodes and skips unavailable ones. The list is fixed at startup (no cluster discovery).
+- Discarded and rejected logs are reported on stderr, never sent to Elasticsearch.
 
 ---
 

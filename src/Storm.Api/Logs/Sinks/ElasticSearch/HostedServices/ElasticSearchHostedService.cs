@@ -8,6 +8,8 @@ public class ElasticSearchHostedService : AbstractHostedServiceQueueWorker<strin
 {
 	private IElasticSender? _sender;
 
+	protected override ILogService WorkerLogService => ElasticSearchFailureLog.Service;
+
 	public ElasticSearchHostedService(IServiceProvider services)
 		: base(services, new ExponentialBackOffStrategy(5000, 4, 3))
 	{

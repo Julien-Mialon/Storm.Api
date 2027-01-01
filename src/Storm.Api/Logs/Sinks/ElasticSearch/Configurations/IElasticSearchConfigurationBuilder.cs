@@ -18,6 +18,12 @@ public interface IElasticSearchConfigurationBuilder
 
 	IElasticSearchConfigurationBuilder WithMinimumLogLevel(LogLevel minimumLogLevel);
 
+	/// <summary>
+	/// Limits the memory used by the entries waiting to be sent; the oldest ones are discarded beyond it. Defaults to 512 MB.
+	/// Does not apply to a custom sink set with <see cref="WithSink"/>.
+	/// </summary>
+	IElasticSearchConfigurationBuilder WithMaxQueueSizeInMegabytes(int maxQueueSize);
+
 	IElasticSearchConfigurationBuilder WithIndex(string index);
 
 	IElasticSearchConfigurationBuilder WithSink(Func<IElasticSender, ILogService, ILogSink> sinkFactory);

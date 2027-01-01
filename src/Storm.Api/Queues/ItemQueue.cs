@@ -4,7 +4,16 @@ namespace Storm.Api.Queues;
 
 public class ItemQueue<TWorkItem> : IItemQueue<TWorkItem>
 {
-	private readonly Channel<TWorkItem> _queue = Channel.CreateUnbounded<TWorkItem>();
+	private readonly Channel<TWorkItem> _queue;
+
+	public ItemQueue() : this(Channel.CreateUnbounded<TWorkItem>())
+	{
+	}
+
+	internal ItemQueue(Channel<TWorkItem> channel)
+	{
+		_queue = channel;
+	}
 
 	public void Queue(TWorkItem item)
 	{

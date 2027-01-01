@@ -1,3 +1,4 @@
+using System.Threading.Channels;
 using Elastic.Clients.Elasticsearch;
 using Elastic.Transport;
 using Microsoft.Extensions.Logging;
@@ -16,6 +17,8 @@ public class ElasticSearchConfiguration
 	private TimeProvider _timeProvider = TimeProvider.System;
 
 	internal LogLevel MinimumLogLevel { get; set; } = LogLevel.Information;
+
+	internal int MaxQueueSizeInMegabytes { get; set; } = MemoryLimitedLogChannel.DEFAULT_MAX_SIZE_IN_MEGABYTES;
 
 	internal void AddNode(string node)
 		=> _nodes.Add(node);
@@ -43,6 +46,9 @@ public class ElasticSearchConfiguration
 	{
 		_timeProvider = timeProvider;
 	}
+
+	internal Channel<string> CreateQueueChannel()
+		=> new MemoryLimitedLogChannel(MaxQueueSizeInMegabytes, _timeProvider);
 
 	public ILogService CreateService()
 	{

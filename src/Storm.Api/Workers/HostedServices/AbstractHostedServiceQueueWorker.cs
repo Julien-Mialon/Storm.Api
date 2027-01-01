@@ -12,6 +12,8 @@ public abstract class AbstractHostedServiceQueueWorker<TInput, TOutput, TQueue> 
 {
 	private readonly IRetryStrategy? _retryStrategy;
 
+	protected virtual ILogService WorkerLogService => Resolve<ILogService>();
+
 	protected AbstractHostedServiceQueueWorker(IServiceProvider services, IRetryStrategy? retryStrategy = null)
 		: base(services)
 	{
@@ -47,7 +49,7 @@ public abstract class AbstractHostedServiceQueueWorker<TInput, TOutput, TQueue> 
 			}
 			catch (Exception ex)
 			{
-				Resolve<ILogService>().Error(x => x
+				WorkerLogService.Error(x => x
 					.WriteProperty("type", GetType().FullName)
 					.WriteMethodInfo()
 					.WriteException(ex));
@@ -56,7 +58,7 @@ public abstract class AbstractHostedServiceQueueWorker<TInput, TOutput, TQueue> 
 			if (_retryStrategy?.DiscardAfterFailedAttempts is true && tries >= _retryStrategy.AttemptsCountBeforeDiscard)
 			{
 				int attemptsCount = tries + 1;
-				Resolve<ILogService>().Error(x => x
+				WorkerLogService.Error(x => x
 					.WriteProperty("type", GetType().FullName)
 					.WriteMethodInfo()
 					.WriteMessage($"Discarding item after {attemptsCount} failed attempts")

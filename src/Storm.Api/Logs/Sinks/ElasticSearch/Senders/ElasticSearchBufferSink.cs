@@ -1,11 +1,13 @@
-﻿using Storm.Api.Workers.Queues;
+﻿using System.Threading.Channels;
+using Storm.Api.Queues;
+using Storm.Api.Workers.Queues;
 
 namespace Storm.Api.Logs.Sinks.ElasticSearch.Senders;
 
 internal class ElasticSearchBufferSink : BaseElasticSearchWorkerSink
 {
-	public ElasticSearchBufferSink(ILogService service, IElasticSender client)
-		: base(new BackgroundBufferedQueueWorker<string>(service, client.Send, null, 10, RetryStrategy))
+	public ElasticSearchBufferSink(IElasticSender client, Channel<string> channel)
+		: base(new BackgroundBufferedQueueWorker<string>(ElasticSearchFailureLog.Service, new BufferedItemQueue<string>(10, channel), client.Send, null, RetryStrategy))
 	{
 	}
 }
