@@ -8,5 +8,6 @@ internal class MigrationModule() : BaseMigrationModule("MyMigrations")
 	[
 		new Migration001(),
 		new Migration002(),
+		new Migration003(),
 	];
 }

@@ -9,6 +9,8 @@ public class Program
 	{
 		DefaultLauncherOptions.UseVault = false;
 		DefaultLauncherOptions.SetDatabaseDebug = false;
+		// The few OrmLite tables of this sample fit in the free quota of ServiceStack.
+		DefaultLauncherOptions.SkipOrmLiteLicenseCheck = true;
 		TimestampLogAppender.DefaultTimestampFieldName = "@timestamp";
 
 		DefaultLauncher<Startup>.RunWebHost(args);

@@ -1,2 +1,6 @@
 # This contains local secrets
 projectsettings.json
+
+# SQLite database
+*.db
+*.db-*

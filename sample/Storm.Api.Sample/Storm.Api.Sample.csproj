@@ -7,6 +7,12 @@
 		<ProjectReference Include="..\..\src\Storm.Api.Dtos\Storm.Api.Dtos.csproj" />
 		<ProjectReference Include="..\..\src\Storm.Api\Storm.Api.csproj" />
 		<ProjectReference Include="..\..\src\Storm.Api.SourceGenerators\Storm.Api.SourceGenerators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+		<ProjectReference Include="..\..\src\Storm.Squall\Storm.Squall.csproj" />
+		<ProjectReference Include="..\..\src\Storm.Squall.SourceGenerators\Storm.Squall.SourceGenerators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Data.Sqlite" />
 	</ItemGroup>
 
 	<ItemGroup>
