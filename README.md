@@ -34,6 +34,56 @@ Register the logger in `Startup.ConfigureServices` with `RegisterElasticSearchLo
 
 ## Changelog
 
+### 10.1.2 (January 1st)
+
+#### New Features
+- **Elasticsearch queue limit** — Logs waiting to be sent to Elasticsearch can no longer fill up the memory when the cluster is unavailable. Beyond `MaxQueueSizeInMegabytes` (512 by default), the oldest ones are discarded and their count is reported on stderr.
+
+#### Improvements
+- **Elasticsearch documentation** — The README and the `storm-api` skills now describe the Elasticsearch settings, including `Hosts` for clusters with several nodes.
+- Upgraded dependencies, including ServiceStack 10.6.0 and Serilog.Sinks.File 8.0.0.
+
+#### Fixes
+- Fixed `RegisterElasticSearchLogger`, which never stored any log because Elasticsearch refused every request.
+- Fixed log entries rejected by Elasticsearch in a bulk request being lost silently. They are now reported on stderr.
+- Fixed the memory used by failure reports growing exponentially while Elasticsearch is unavailable. They are now written to stderr instead of being sent to Elasticsearch.
+
+#### Upgrade notes
+- Set a lower `MaxQueueSizeInMegabytes` for applications with about 1 GB of memory or less.
+- Applications using `RegisterElasticSearchLogger` will start storing logs, so expect their index to grow.
+- Rejected and discarded logs are written to stderr with their content, except those discarded by the queue limit, which are only counted.
+- Custom implementations of `IElasticSearchConfigurationBuilder` must add `WithMaxQueueSizeInMegabytes`.
+
+### 10.1.1 (December 31st)
+
+#### Fixes
+- Fixed `[WithAction<T>]` methods failing to compile when their accessibility differs from their controller's, such as an `internal` method in a `public` controller.
+
+### 10.1.0 (November 26th)
+
+#### New Features
+- **Cancellable queue workers** — Queue workers now pass a `CancellationToken` to the item action and to the retry strategy, so a stopping hosted worker no longer waits for its retry delay to end.
+- **Nullable `DateTime` predicates** — `IsPast`, `IsFuture`, `IsToday`, `IsNotToday`, `IsThisWeek` and `IsNotThisWeek` now accept a `DateTime?`, and return `false` when it is null.
+
+#### Improvements
+- Upgraded dependencies, including ServiceStack 10.5.0, Sentry 7.1.0 and Resend 0.28.0.
+
+#### Fixes
+- Fixed queue workers retrying immediately instead of waiting for the delay of their retry strategy.
+- Fixed queue workers retrying forever an item whose action keeps returning `false`. It is now discarded after its last attempt, as when the action throws.
+- Fixed background queue workers sometimes processing items concurrently and out of order.
+
+#### Breaking changes
+- `IRetryStrategy.Wait`, and the `DoAction` and `OnItemsError` methods of the queue workers, now take a `CancellationToken`.
+
+### 10.0.18 / 10.0.19 (August 29th)
+
+#### New Features
+- **Skip the OrmLite license check** — Set `DefaultLauncherOptions.SkipOrmLiteLicenseCheck` to `true` to start without an OrmLite license check (10.0.18).
+
+#### Fixes
+- Removed `SslMode=None` from the default MySQL connection string, so the connector's default SSL mode applies (10.0.19).
+
 ### 10.0.16 / 10.0.17 (August 10th)
 
 #### Fixes
