@@ -94,7 +94,10 @@ internal class BaseNonDeletableLongRepository<TEntity> : BaseDatabaseService, IL
 	{
 		return await UseWriteConnection(async connection =>
 		{
-			int lines = await connection.DeleteAsync(entity);
+			// DeleteAsync filters on every column, it is only needed to reject an outdated row version.
+			int lines = ModelDefinition<TEntity>.Definition.RowVersion is null
+				? await connection.DeleteByIdAsync<TEntity>(entity.Id)
+				: await connection.DeleteAsync(entity);
 			return lines > 0;
 		});
 	}
